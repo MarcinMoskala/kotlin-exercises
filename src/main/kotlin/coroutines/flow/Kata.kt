@@ -143,7 +143,7 @@ class FlowTests {
             flowOf(true, false).withHistory().toList()
         )
 
-        val flow = flow {
+        val flow = flow<Any> {
             delay(10)
             emit("A")
             delay(100)
@@ -153,7 +153,7 @@ class FlowTests {
         }
 
         assertEquals(
-            listOf(
+            listOf<ValueAndTime<List<Any>>>(
                 ValueAndTime(listOf(), 0),
                 ValueAndTime(listOf("A"), 10),
                 ValueAndTime(listOf("A", 10), 110),
